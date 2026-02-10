@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>專業賽事計分板 - 手機控分增強版</title>
+    <title>專業賽事計分板 - 規則邏輯修正版</title>
     <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     
@@ -154,18 +154,22 @@
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
             background: #000; padding: 15px; z-index: 2000; overflow-y: auto;
         }
-        .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; padding-bottom: 60px; }
+        .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; padding-bottom: 60px; }
         .ref-btn { 
             background: #1a1a1a; border: 1px solid #333; color: #e2e8f0; 
-            border-radius: 12px; font-size: 1.3rem; font-weight: bold; cursor: pointer; padding: 10px;
+            border-radius: 10px; font-size: 1.2rem; font-weight: bold; cursor: pointer; padding: 5px;
             transition: all 0.2s;
             display: flex; align-items: center; justify-content: center;
         }
         .ref-btn:active { background: #333; transform: scale(0.98); }
+        
+        /* 禁用狀態：更明顯的灰色 */
         .ref-btn:disabled {
-            background-color: #2a2a2a !important; color: #555 !important;
-            border-color: #333 !important; cursor: not-allowed; opacity: 0.6; filter: grayscale(1);
+            background-color: #111 !important; color: #444 !important;
+            border-color: #222 !important; cursor: not-allowed; 
+            opacity: 0.5;
         }
+        
         .btn-accent { background: #0e3a0e; border-color: var(--green); color: white; }
         .btn-warn { border-color: var(--yellow); color: var(--yellow); }
 
@@ -234,29 +238,30 @@
     <div id="referee-panel">
         <div style="text-align: center; color: var(--green); margin-bottom: 10px; font-weight:bold;">REFEREE CONTROL</div>
         <div class="ref-grid">
-            <button class="ref-btn btn-accent" style="grid-column: span 2; height: 160px; font-size: 2rem;" onclick="action('start_shot')">開始擊球<br>(START)</button>
+            <button class="ref-btn btn-accent" style="grid-column: span 2; height: 160px; font-size: 2.2rem;" onclick="action('start_shot')">開始擊球<br>(START)</button>
             
-            <button class="ref-btn" style="height: 80px;" onclick="action('start_open')">衝球計時</button>
-            <button class="ref-btn btn-warn" style="height: 80px;" onclick="action('pause')">暫停 / 繼續</button>
+            <button class="ref-btn" style="height: 70px;" onclick="action('start_open')">衝球計時</button>
+            <button class="ref-btn btn-warn" style="height: 70px;" onclick="action('pause')">暫停 / 繼續</button>
             
-            <button id="ref-extA" class="ref-btn" onclick="action('extA')">A 延長</button>
-            <button id="ref-extB" class="ref-btn" onclick="action('extB')">B 延長</button>
-            <button id="ref-toA" class="ref-btn" style="border-color:var(--purple); color:var(--purple);" onclick="action('toA')">A 暫停</button>
-            <button id="ref-toB" class="ref-btn" style="border-color:var(--purple); color:var(--purple);" onclick="action('toB')">B 暫停</button>
+            <button id="ref-extA" class="ref-btn" style="height: 140px; font-size: 1.8rem; background: #333; color: var(--yellow); border:1px solid #555;" onclick="action('extA')">A 延長</button>
+            <button id="ref-extB" class="ref-btn" style="height: 140px; font-size: 1.8rem; background: #333; color: var(--yellow); border:1px solid #555;" onclick="action('extB')">B 延長</button>
             
-            <div style="grid-column: span 2; display: flex; gap: 12px; margin-top: 10px;">
-                <button class="ref-btn" style="flex: 2; background: var(--blue); border-color: var(--blue); color: #fff; height: 70px; font-size: 1.5rem;" onclick="action('scoreA+')">A +1</button>
-                <button class="ref-btn" style="flex: 1; height: 70px; background: #222; color: #888;" onclick="action('scoreA-')">-1</button>
+            <button id="ref-toA" class="ref-btn" style="height: 60px; border-color:var(--purple); color:var(--purple);" onclick="action('toA')">A 暫停</button>
+            <button id="ref-toB" class="ref-btn" style="height: 60px; border-color:var(--purple); color:var(--purple);" onclick="action('toB')">B 暫停</button>
+            
+            <div style="grid-column: span 2; display: flex; gap: 8px;">
+                <button class="ref-btn" style="flex: 2; background: var(--blue); border-color: var(--blue); color: #fff; height: 40px; font-size: 1.2rem;" onclick="action('scoreA+')">A +1</button>
+                <button class="ref-btn" style="flex: 1; height: 40px; background: #222; color: #888;" onclick="action('scoreA-')">-1</button>
             </div>
 
-            <div style="grid-column: span 2; display: flex; gap: 12px; margin-bottom: 10px;">
-                <button class="ref-btn" style="flex: 2; background: var(--red); border-color: var(--red); color: #fff; height: 70px; font-size: 1.5rem;" onclick="action('scoreB+')">B +1</button>
-                <button class="ref-btn" style="flex: 1; height: 70px; background: #222; color: #888;" onclick="action('scoreB-')">-1</button>
+            <div style="grid-column: span 2; display: flex; gap: 8px;">
+                <button class="ref-btn" style="flex: 2; background: var(--red); border-color: var(--red); color: #fff; height: 40px; font-size: 1.2rem;" onclick="action('scoreB+')">B +1</button>
+                <button class="ref-btn" style="flex: 1; height: 40px; background: #222; color: #888;" onclick="action('scoreB-')">-1</button>
             </div>
 
-            <button class="ref-btn" style="background:#222" onclick="openConfig()">賽制設定</button>
-            <button class="ref-btn" style="background:#222" onclick="showQRCode()">配對</button>
-            <button class="ref-btn" style="grid-column: span 2; border:1px solid var(--red); color:var(--red); margin-top: 20px;" onclick="if(confirm('確定重置比賽？')) action('resetAll')">重置比賽 (RESET)</button>
+            <button class="ref-btn" style="background:#222; height: 50px;" onclick="openConfig()">賽制設定</button>
+            <button class="ref-btn" style="background:#222; height: 50px;" onclick="showQRCode()">配對</button>
+            <button class="ref-btn" style="grid-column: span 2; border:1px solid var(--red); color:var(--red); margin-top: 10px; height: 50px;" onclick="if(confirm('確定重置比賽？')) action('resetAll')">重置比賽 (RESET)</button>
         </div>
     </div>
 
@@ -281,6 +286,12 @@
         let settings = { shot: 30, open: 60, timeout: 5, race: 5 };
         let timeLeft = 0, timerId = null, scores = {A:0, B:0}, isPaused = false, isTimeoutMode = false;
         
+        // 狀態標記：記錄是否使用過
+        let matchFlags = {
+            extUsed: { A: false, B: false }, // 每一局重置
+            toUsed: { A: false, B: false }   // 整場比賽重置
+        };
+
         const isReferee = urlParams.get('mode') === 'ref';
 
         function initApp() {
@@ -315,7 +326,7 @@
                     const data = JSON.parse(message.toString());
                     if (data.sender === myClientId) return;
                     if (data.cmd === 'require_sync' && !isReferee) {
-                        const syncData = { scores, settings, timer: { timeLeft, isPaused, isTimeoutMode } };
+                        const syncData = { scores, settings, timer: { timeLeft, isPaused, isTimeoutMode }, matchFlags };
                         sendMqttMsg('sync_state', syncData);
                         return;
                     }
@@ -334,6 +345,12 @@
 
         function action(cmd, payload = null) {
             unlockAudio();
+            // 先在本地做檢查，防止發送無效指令
+            if (cmd === 'extA' && matchFlags.extUsed.A) return;
+            if (cmd === 'extB' && matchFlags.extUsed.B) return;
+            if (cmd === 'toA' && matchFlags.toUsed.A) return;
+            if (cmd === 'toB' && matchFlags.toUsed.B) return;
+
             processCommand(cmd, payload);
             sendMqttMsg(cmd, payload);
         }
@@ -345,7 +362,8 @@
                     if (timerId) clearInterval(timerId);
                     timerId = null; timeLeft = 0; isTimeoutMode = false;
                     document.getElementById('big-timer-layer').style.display = 'none';
-                    resetExtStatus(); updateDisplay();
+                    // 不要在這裡重置按鈕，因為暫停結束不代表換局
+                    updateDisplay();
                 } else {
                     isTimeoutMode = false; startTimer(settings.shot, '擊球計時');
                 }
@@ -355,9 +373,10 @@
             else if (cmd.startsWith('score')) { updateScore(cmd.includes('scoreA') ? 'A' : 'B', cmd.includes('+') ? 1 : -1); }
             else if (cmd === 'extA' || cmd === 'extB') {
                 const side = cmd.slice(-1); 
+                matchFlags.extUsed[side] = true; // 標記為已使用
+                updateButtonStates();
+                
                 document.getElementById(`tag-ext-${side.toLowerCase()}`).style.display = 'block';
-                const btn = document.getElementById('ref-ext'+side);
-                if(btn) btn.disabled = true;
                 speak("Extension", 0.85);
                 if(!isTimeoutMode) timeLeft += settings.shot;
                 updateDisplay();
@@ -371,45 +390,65 @@
             if (!state) return;
             scores = state.scores;
             settings = state.settings;
+            if (state.matchFlags) matchFlags = state.matchFlags;
+            
             document.getElementById('scoreA').innerText = scores.A;
             document.getElementById('scoreB').innerText = scores.B;
             checkMatchPoint();
             applySettings();
+            updateButtonStates();
         }
 
         function resetMatchState() {
             scores = {A:0, B:0};
+            // 重置所有標記
+            matchFlags.extUsed = {A: false, B: false};
+            matchFlags.toUsed = {A: false, B: false};
+            updateButtonStates();
+
             document.getElementById('scoreA').innerText = "0";
             document.getElementById('scoreB').innerText = "0";
             document.getElementById('scoreA').classList.remove('score-match-point');
             document.getElementById('scoreB').classList.remove('score-match-point');
             if (timerId) clearInterval(timerId);
             timeLeft = 0; isPaused = false; isTimeoutMode = false;
-            resetExtStatus();
+            
+            document.getElementById('tag-ext-a').style.display = 'none';
+            document.getElementById('tag-ext-b').style.display = 'none';
+            document.getElementById('tag-to-a').style.display = 'none';
+            document.getElementById('tag-to-b').style.display = 'none';
+
             document.getElementById('winner-overlay').style.display = 'none';
             document.getElementById('big-timer-layer').style.display = 'none';
             updateDisplay();
         }
 
-        function resetExtStatus() {
-            ['a','b'].forEach(s => {
-                document.getElementById('tag-ext-'+s).style.display = 'none';
-                document.getElementById('tag-to-'+s).style.display = 'none';
-                if(document.getElementById('ref-ext'+s.toUpperCase())) {
-                    document.getElementById('ref-ext'+s.toUpperCase()).disabled = false;
-                    document.getElementById('ref-to'+s.toUpperCase()).disabled = false;
-                }
-            });
+        function updateButtonStates() {
+            const btnExtA = document.getElementById('ref-extA');
+            const btnExtB = document.getElementById('ref-extB');
+            const btnToA = document.getElementById('ref-toA');
+            const btnToB = document.getElementById('ref-toB');
+
+            if (btnExtA) btnExtA.disabled = matchFlags.extUsed.A;
+            if (btnExtB) btnExtB.disabled = matchFlags.extUsed.B;
+            if (btnToA) btnToA.disabled = matchFlags.toUsed.A;
+            if (btnToB) btnToB.disabled = matchFlags.toUsed.B;
+
+            // 如果該局 EXT 沒使用，隱藏標籤
+            if (!matchFlags.extUsed.A) document.getElementById('tag-ext-a').style.display = 'none';
+            if (!matchFlags.extUsed.B) document.getElementById('tag-ext-b').style.display = 'none';
         }
 
         function toggleTO(side) {
             if (isTimeoutMode) {
                 isTimeoutMode = false; startTimer(settings.shot, '擊球計時');
+                document.getElementById(`tag-to-${side.toLowerCase()}`).style.display = 'none';
             } else {
+                matchFlags.toUsed[side] = true; // 標記為整場已使用
+                updateButtonStates();
+                
                 isTimeoutMode = true;
                 document.getElementById(`tag-to-${side.toLowerCase()}`).style.display = 'block';
-                const btn = document.getElementById('ref-to'+side);
-                if(btn) btn.disabled = true;
                 startTimer(settings.timeout * 60, '暫停倒數');
             }
         }
@@ -461,7 +500,12 @@
                 document.getElementById('winner-overlay').style.display = 'flex';
                 speak(`Player ${t} wins`, 0.8);
             }
-            resetExtStatus();
+            
+            // 換局/得分邏輯：重置 EXT，但保留 TO
+            matchFlags.extUsed.A = false;
+            matchFlags.extUsed.B = false;
+            updateButtonStates();
+
             if (timerId) clearInterval(timerId);
             timeLeft = 0; document.getElementById('big-timer-layer').style.display = 'none';
         }
